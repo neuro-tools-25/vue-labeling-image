@@ -83,9 +83,6 @@
     name: {
       type: [Number, String]
     },
-    isEdit: {
-      type: Boolean
-    },
     readOnly: {
       type: Boolean,
       default: false
