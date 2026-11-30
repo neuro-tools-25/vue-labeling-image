@@ -6,7 +6,12 @@
     >
       <p>
         <span>
-          <slot name="title"></slot>
+          <slot
+            v-if="!isOpen"
+            name="title-show"></slot>
+          <slot
+            v-if="isOpen"
+            name="title-hide"></slot>
         </span>
       </p>
     </div>
@@ -25,7 +30,7 @@
     >
       <p>
         <span>
-          <slot name="title"></slot>
+          <slot name="title-hide"></slot>
         </span>
       </p>
     </div>
@@ -48,6 +53,13 @@
         background: linear-gradient(to right, #000 0, #000 50%, transparent 50%, transparent 100%) repeat-x 0 100%;
         background-size: 7px 1px;
       }
+    }
+
+    &__desc {
+      border: 1px solid #000;
+      margin: 0 -10px 8px;
+      padding: 5px 9px 0;
+      border-radius: 5px;
     }
   }
 </style>
