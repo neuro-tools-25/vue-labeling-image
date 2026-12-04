@@ -16,13 +16,25 @@
         <ui-label>
           X
         </ui-label>
-        <ui-input v-model="x" />
+
+        <ui-input
+          v-model.number="x"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          @keydown="onKeydown"
+        />
       </div>
       <div class="form-group__col">
         <ui-label>
           Y
         </ui-label>
-        <ui-input v-model="y" />
+
+        <ui-input
+          v-model.number="y"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          @keydown="onKeydown"
+        />
       </div>
     </ui-row>
 
@@ -34,13 +46,25 @@
         <ui-label>
           {{ widthArea }}
         </ui-label>
-        <ui-input v-model="width" />
+
+        <ui-input
+          v-model.number="width"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          @keydown="onKeydown"
+        />
       </div>
       <div class="form-group__col">
         <ui-label>
           {{ heightArea }}
         </ui-label>
-        <ui-input v-model="height" />
+
+        <ui-input
+          v-model.number="height"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          @keydown="onKeydown"
+        />
       </div>
     </ui-row>
 
@@ -56,7 +80,7 @@
 </template>
 
 <script setup>
-  import { computed } from 'vue';
+  import { computed, watchEffect } from 'vue';
 
   const emits = defineEmits({ deleteArea: 'delete-area' });
   const isEdit = defineModel('is-edit');
@@ -69,33 +93,52 @@
   const height = defineModel('height');
   const name = defineModel('name', { default: null });
 
+  const onKeydown = (e) => {
+    const allowedKey = [
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'Backspace',
+      'Delete'
+    ];
+
+    const isNumber = (x) => /^\d+$/.test(x);
+    const notAllowedKey = (x) => !allowedKey.includes(x);
+
+    if (!isNumber(e.key) && notAllowedKey(e.key)) e.preventDefault();
+  }
+
+  watchEffect(() => {
+    if (x.value === '') x.value = 0;
+    if (y.value === '') y.value = 0;
+    if (width.value === '') width.value = 1;
+    if (height.value === '') height.value = 1;
+  });
+
   // Интернационализация
   const editText = computed(() => {
-    let text='Редактировать';
-    if (props.isEng) text='Edit';
+    if (props.isEng) return 'Edit';
 
-    return text;
+    return 'Редактировать';
   });
 
   const nameArea = computed(() => {
-    let text='Название области';
-    if (props.isEng) text='Area name';
+    if (props.isEng) return 'Area name';
 
-    return text;
+    return 'Название области';
   });
 
   const widthArea = computed(() => {
-    let text='Шарина области';
-    if (props.isEng) text='Width area';
+    if (props.isEng) return 'Width area';
 
-    return text;
+    return 'Шарина области';
   });
 
   const heightArea = computed(() => {
-    let text='Высота области';
-    if (props.isEng) text='Height area';
+    if (props.isEng) return 'Height area';
 
-    return text;
+    return 'Высота области';
   });
 </script>
 
