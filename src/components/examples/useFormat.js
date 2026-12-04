@@ -24,7 +24,7 @@ const useFormat = (isEng) => {
   const pointsInArrayTitle = computed(() => {
     if (isEng.value) return "The bounding box consists of an array containing the starting and ending points (XY coordinates), each of which is itself an array";
 
-    return "Bounding box состоит массива в котором находится начальная и конечная точка (координаты XY), каждая из которых находится в массиве";
+    return "Bounding box состоит из массива в котором находится начальная и конечная точка (координаты XY), каждая из которых находится в массиве";
   });
 
   const pointsInObjectTitle = computed(() => {
@@ -42,7 +42,7 @@ const useFormat = (isEng) => {
   const realCocoTitle = computed(() => {
     if (isEng.value) return "The bounding box contains the actual dimensions of the image (width, height) and coordinates in COCO format (the coordinates are represented in pixels, and the calculation is based on the actual size of the image)";
 
-    return "Bounding box содержит реальные размеры картинки (width, height) и координаты в формате COCO (координаты представлены в пикселях, расчёт идёт от реального размера картики)";
+    return "Bounding box содержит реальные размеры картинки (width, height) и координаты в формате COCO (координаты представлены в пикселях, расчёт идёт от реального размера картинки)";
   });
 
   const canvasCocoTitle = computed(() => {
@@ -54,7 +54,7 @@ const useFormat = (isEng) => {
   const realPascalVocTitle = computed(() => {
     if (isEng.value) return "The bounding box contains the actual dimensions of the image (width, height) and coordinates in Pascal VOC format (the coordinates are represented in pixels, and the calculation is based on the actual size of the image)";
 
-    return "Bounding box содержит реальные размеры картинки (width, height) и координаты в формате Pascal VOC (координаты представлены в пикселях, расчёт идёт от реального размера картики)";
+    return "Bounding box содержит реальные размеры картинки (width, height) и координаты в формате Pascal VOC (координаты представлены в пикселях, расчёт идёт от реального размера картинки)";
   });
 
   const canvasPascalVocTitle = computed(() => {

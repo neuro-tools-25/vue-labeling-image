@@ -26,6 +26,14 @@
       <methods-example :is-eng="isEng" />
     </ExampleGroup>
 
+    <ExampleGroup
+      :header-text="FormatText"
+      :isOpen="isFormat"
+      @change-is-open="isFormat = !isFormat"
+    >
+      <format-example :is-eng="isEng" />
+    </ExampleGroup>
+
     <ui-fieldset :name="slotsGroupText">
       <ExampleGroup
         :header-text="slotsHintText"
@@ -99,14 +107,6 @@
         />
       </ExampleGroup>
     </ui-fieldset>
-
-    <ExampleGroup
-      :header-text="FormatText"
-      :isOpen="isFormat"
-      @change-is-open="isFormat = !isFormat"
-    >
-      <format-example :is-eng="isEng" />
-    </ExampleGroup>
   </div>
 </template>
 
