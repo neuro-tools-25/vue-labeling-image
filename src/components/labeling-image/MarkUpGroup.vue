@@ -77,7 +77,7 @@
 </template>
 
 <script setup>
-  import { computed } from 'vue';
+  import { computed, watch } from 'vue';
 
   import MarkUpRect from './MarkUpRect.vue';
 
@@ -87,7 +87,8 @@
     'move-top',
     'move-bottom',
     'hovered-id',
-    'reset-hovered-id'
+    'reset-hovered-id',
+    'recalc-b-box'
   ]);
 
   const props = defineProps([
@@ -123,6 +124,18 @@
     'mark-up__g_active': props.isActive,
     'mark-up__g_unvisible': props.isUnvisible,
   }]));
+
+  const x = computed(() => props.x);
+  const y = computed(() => props.y);
+  const width = computed(() => props.width);
+  const height = computed(() => props.height);
+
+  const recalcBBox = () => emits('recalc-b-box', props.id);
+
+  watch(x, recalcBBox);
+  watch(y, recalcBBox);
+  watch(width, recalcBBox);
+  watch(height, recalcBBox);
 </script>
 
 <style lang="scss">

@@ -60,6 +60,7 @@
             @move-bottom="(event) => cRect(event, item, 'resize-bottom')"
             @hovered-id="cHoveredId(item.id)"
             @reset-hovered-id="resetHoveredId"
+            @recalc-b-box="recalcBBox"
           />
         </template>
 
@@ -452,6 +453,12 @@
     activeId.value = id;
   }
 
+  const recalcBBox = (idBBox) => {
+    const fItem = areas.value.find(({ id }) => id === idBBox);
+
+    if (fItem) fItem.bBox = buildBBox(fItem);
+  };
+
   const isAddParamsInArea = (typeMove, params) => {
     const {
       x,
@@ -498,10 +505,9 @@
 
         areas.value[countItem] = {
           ...params,
-          bBox: buildBBox(params)
         }
 
-        activeArea.value = { ...params };
+        activeArea.value = areas.value[countItem];
       }
     }
   }
