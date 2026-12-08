@@ -46,7 +46,7 @@
         </slide-text>
 
         <p>
-          Очень часто "backend" требует вернуть ему координаты в нужном ему формате. Для этого во входной параметр "format" нужно передать функцию, которая вернёт нужное backend-у значение. В большинстве случаев вам будет нужно вернуть массив состоящий из нужных координат. Реже, вам будет нужно вернуть объект. Но возможно вернуть, что угодно, ниже в одном из значений селекта я буду возвращать строку. Данная функция в качестве аргументов должна принимать 2 объекта. В первом объекте будут находиться следующие параметры - x, y, width, height. Все эти значения будут представлены в процентах (значения от 0 до 100). Если говорить честно, то я передаю туда всю маркированную область, но вам скорее всего понадобятся именно эти параметры. Во втором объекте лежат всевозможные размеры, он представлен следующими параметрами: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas". "RealWidthImage" и "realHeightImage" это реальная ширина и высота картинки. Если к примеру мы загрузим картинку 4000px на 2000px, то в данных параметрах будут представлены эти значения, они не зависят от размера блока в котором лежит картинка, это именно реальные размеры. "WidthCanvas" и "heightCanvas" это размеры блока в котором будет лежать картинка. К примеру, если мы загрузим картинку шириной в 4000px, а мой компонент лежит в блоке ширина которого 600px, то картинка масштабируется до 600px. "WidthCanvas" и "heightCanvas" покажут ширину и высоту масштабируемой картинки. Все эти параметры нужны для того, чтобы отобразить координаты маркированных областей в пикселях. В большинстве случаев, вам будет нужно рассчитать каоординаты относительно реальных размеров картинки, но правильно будет дать возможность построить координаты относительно блока в котором лежит картинка.
+          Очень часто "backend" требует вернуть ему координаты в нужном ему формате. Для этого во входной параметр "format" нужно передать функцию, которая вернёт нужное backend-у значение. В большинстве случаев вы будете возвращать массив состоящий из нужных координат. Реже, вам будет нужно вернуть объект. Но возможно вернуть, что угодно, ниже в одном из значений селекта я буду возвращать строку. Данная функция в качестве аргументов должна принимать 2 объекта. В первом объекте будут находиться следующие параметры - x, y, width, height. Все эти значения будут представлены в процентах (значения от 0 до 100). Если говорить честно, то я передаю туда всю маркированную область, но вам скорее всего понадобятся именно эти параметры. Во втором объекте лежат всевозможные размеры, он представлен следующими параметрами: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas". "RealWidthImage" и "realHeightImage" это реальная ширина и высота картинки. Если к примеру мы загрузим картинку 4000px на 2000px, то в данных параметрах будут представлены эти значения, они не зависят от размера блока в котором лежит картинка, это именно реальные размеры. "WidthCanvas" и "heightCanvas" это размеры блока в котором будет лежать картинка. К примеру, если мы загрузим картинку шириной в 4000px, а мой компонент лежит в блоке ширина которого 600px, то картинка масштабируется до 600px. "WidthCanvas" и "heightCanvas" покажут ширину и высоту масштабируемой картинки. Все эти параметры нужны для того, чтобы отобразить координаты маркированных областей в пикселях. В большинстве случаев, вам будет нужно рассчитать координаты относительно реальных размеров картинки, но правильно будет дать возможность построить координаты относительно блока в котором лежит картинка.
         </p>
 
         <p>
@@ -108,8 +108,100 @@
 
       <template v-if="props.isEng">
         <p>
-          No text
+          The main problem when developing a data labeling component is that there is no single specific image labeling format. The situation is further complicated by the fact that the "backend" may require the coordinates of the labeled areas in its own format, which will be significantly different from the standard formats for neural networks. As a rule, such solutions are created for a specific neural network, however, I wanted to make something universal, so starting with version "0.7.0", I added the "bBox" parameter to the labeled areas. In this parameter, I store the coordinates of the labeled areas for the required neural network format. I added an input parameter "format", which determines the format in which the coordinates of the labeled areas will be stored in the "bBox" parameter. You can pass string values to it, which will define the most common formats for neural networks, or you can pass a function that will return the coordinates you need.
         </p>
+
+        <p>
+          This is primarily an example, so I wouldn't want to overload it with excessive text. I would advise you to select values from the selector below and see how the "bBox" parameter changes. To view it, you either need to click the "Show labling areas" button or check it in the "List of labeling areas". The best thing is to look at the example code, to do this, click on the "Link to example code" and follow it. However, it would be wrong not to talk about the most common formats of neural networks, and about how to define your own function to generate the coordinates you need if the "backend" requires coordinates that suit it. It's also worth mentioning examples of functions that generate coordinates for marked areas.
+        </p>
+
+        <p>
+          The most common coordinates for neural networks are: "COCO", "Pascal VOC", and "YOLO". In my component, the values are represented in relative terms (values from 0 to 1). As I read, in "COCO" and "Pascal VOC", the coordinate values are represented in pixels relative to the size of the image. I was asked to do it in relative terms. I passed the coordinate values and the image dimensions to the "backend", apparently, it was recalculated there. If you need to display coordinates in these formats, or if you want to learn more about them, click the link below.
+        </p>
+
+        <slide-text>
+          <template #title-show>
+            {{ showPopularCoord }}
+          </template>
+
+          <template #title-hide>
+            {{ hidePopularCoord }}
+          </template>
+
+          <template #default>
+            <p>
+              <strong>COCO</strong> is a universal image annotation format that is used in computer vision tasks for object detection, segmentation, classification, and other image operations. The box coordinates are usually stored in the form [x, y, width, height]. For my component, this is the default format, you can write nothing in the input parameter "format", or write any value that does not correspond to other image annotation formats - this one will be used. By default, something needs to be output, and this format is the closest to how labeled areas are constructed in HTML. X and y are the coordinates of the top-left corner of the frame relative to the entire image. Width and height are the width and height of the frame. If you ever need to switch between different image annotation formats, I would recommend using "COCO" or "XYWH". You can write these values in lowercase, it won't break anything.
+            </p>
+
+            <p>
+              <strong>Pascal VOC</strong> is a classic markup format for computer vision tasks (mainly object detection). The coordinates of the bounding boxes are set as [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin are the coordinates of the upper-left point. Xmax, Ymax - coordinates of the lower right point. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "xyxy", "pascalvoc", "pascal voc". These values can be written in either uppercase or lowercase; my component will understand what you want.
+            </p>
+
+            <p>
+              <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_cente, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
+            </p>
+          </template>
+        </slide-text>
+
+        <p>
+          Very often, the "backend" requires you to return coordinates in the format it needs. To do this, you need to pass a function to the input parameter "format" that will return the value the backend needs. In most cases, you will return an array consisting of the required coordinates. Less often, you will need to return an object. But it is possible to return anything, below, in one of the select values, I will return a string. This function must accept 2 objects as arguments. The first object will contain the following parameters: x, y, width, height. All these values will be presented as percentages (values from 0 to 100). To be honest, I'm passing the entire labeled area there, but you'll most likely need these specific parameters. The second object contains various dimensions and is represented by the following parameters: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas". "RealWidthImage" and "realHeightImage" are the actual width and height of the image. If, for example, we upload an image that is 4000px by 2000px, then these values will be represented in the given parameters, they do not depend on the size of the block in which the image is placed — these are the actual dimensions. "WidthCanvas" and "heightCanvas" are the dimensions of the block in which the image will be placed. For example, if we upload an image with a width of 4000px, and my component is placed in a block whose width is 600px, then the image will be scaled to 600px. "WidthCanvas" and "heightCanvas" will show the width and height of the scalable image. All these parameters are needed to display the coordinates of the labeled areas in pixels. In most cases, you will need to calculate the coordinates relative to the actual dimensions of the image, but it would be correct to provide the option to build the coordinates relative to the block in which the image is located.
+        </p>
+
+        <p>
+          Below, I will describe examples of functions for constructing bounding boxes. Of course, it's better to look at the code, but if someone is interested in reading about the examples, click on the link below.
+        </p>
+
+        <slide-text>
+          <template #title-show>
+            {{ showFuncConst }}
+          </template>
+
+          <template #title-hide>
+            {{ hideFuncConst }}
+          </template>
+
+          <template #default>
+            <p>
+              <strong>The bounding box consists of 4 points (XY), it is constructed counterclockwise from the top-left point to the top-right point</strong>. When this selector value is selected, "bBox" will be an array containing 4 objects with the parameters "x", "y". The coordinates will be represented in relative values (values from 0 to 1). I had the task of returning the coordinates in this format. I don't know what kind of neural network this is, but the task is quite real.
+            </p>
+
+            <p>
+              <strong>The bounding box consists of an array containing the starting and ending points (XY coordinates), each of which is itself an array</strong>. In this example, the coordinates are also presented in relative terms (values from 0 to 1). This is also a real example, I've had a similar task. It's very similar to the "Pascal VOC" format, only each point is in a separate array.
+            </p>
+
+            <p>
+              <strong>The bounding box will be represented as an object (X1, Y1, X2, Y2)</strong>. In this example, the coordinates are also presented in relative terms (values from 0 to 1). I haven't had any similar tasks, I created this example mainly to show that it's possible. In most cases, you'll have to return an array, but you can also return an object.
+            </p>
+
+            <p>
+              <strong>The bounding box will be a string</strong>. This example is needed to show that this is possible. In most cases, you will need to return an array of coordinates, but you can return anything. In this example, I'm returning values as percentages. I'm not converting anything here.
+            </p>
+
+            <p>
+              <strong>
+                The bounding box contains the actual dimensions of the image (width, height) and coordinates in COCO format (the coordinates are represented in pixels, and the calculation is based on the actual size of the image).
+              </strong> As I read, in the "COCO" format, bounding boxes are set in pixels relative to the actual size of the image. By default, ot is represented in relative values (values from 0 to 1), I was asked to do so. In this example, I created a "bBox" object that contains the "coordinates" parameter, it is an array in the "COCO" format, with values represented in pixels relative to the actual size of the image. It also contains the "width" and "height" parameters, which represent the actual dimensions of the image. The dimensions of "Bender's passport" are 750 by 422 pixels.
+            </p>
+
+            <p>
+              <strong>
+                The bounding box contains the dimensions of the block in which the image is located (width, height) and the coordinates in COCO format (the coordinates are represented in pixels, the calculation is based on the block in which the image is located).
+              </strong> In this example, I made "bBox" an object containing the "coordinates" parameter, it is an array in COCO format, with values represented in pixels relative to the size of the block in which the image lies. It also contains the "width" and "height" parameters, which hold the dimensions of the scaled image. The actual dimensions of the "Bender passport" are 750 by 422px. If the image is placed in a block with a width of 610px, it will be scaled to 610 by 343px. In your case, the dimensions will depend on the width of the block in which the image will be placed, and they will depend on the resolution of your monitor. This is a hypothetical example; I need to provide such an option, but in most cases, the dimensions are calculated based on the actual size of the cavity.
+            </p>
+
+            <p>
+              <strong>
+                The bounding box contains the actual dimensions of the image (width, height) and coordinates in Pascal VOC format (the coordinates are represented in pixels, and the calculation is based on the actual size of the image).
+              </strong> In this example, I made "bBox" an object containing the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the actual size of the image. It also contains the "width" and "height" parameters, which represent the actual dimensions of the image. The dimensions of the “Bender passport” are 750 by 422px. This is a условный example, the purpose is to show that if necessary, this can be done.
+            </p>
+
+            <p>
+              <strong>
+                The bounding box contains the dimensions of the block in which the image is located (width, height) and the coordinates in Pascal VOC format (the coordinates are represented in pixels, the calculation is based on the block in which the image is located).
+              </strong> In this example, I created a “bBox” object that contains the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the size of the block in which the image is located. It also contains the "width" and "height" parameters, which hold the dimensions of the scaled image. The actual dimensions of the "Bender passport" are 750 by 422px. If the image is placed in a block with a width of 610px, it will be scaled to 610 by 343px. In your case, the dimensions will depend on the width of the block in which the image will be placed, and they will also depend on the resolution of your monitor. This is just a условный example, I need to provide this option, but you probably won’t need it.
+            </p>
+          </template>
+        </slide-text>
       </template>
     </template>
 
