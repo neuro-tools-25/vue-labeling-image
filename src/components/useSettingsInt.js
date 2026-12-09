@@ -2,66 +2,63 @@ import { computed } from 'vue';
 
 const useSettingsInt = (isEng) => {
   const headerText = computed(() => {
-    let text='Настройки';
-    if (isEng.value) text='Settings';
+    if (isEng.value) return 'Settings';
 
-    return text;
+    return 'Настройки';
   });
 
   const settingsGrid = computed(() => {
-    let text='Настройки сетки';
-    if (isEng.value) text='Grid Settings';
+    if (isEng.value) return 'Grid Settings';
 
-    return text;
+    return 'Настройки сетки';
+  });
+
+  const settingsFormat = computed(() => {
+    if (isEng.value) return 'Image markup format settings';
+
+    return 'Настройка формата разметки изображений';
   });
 
   const settingsMinimalSizes = computed(() => {
-    let text='Настройки минимальных размеров для маркированных областей';
-    if (isEng.value) text='Minimum size settings for labeled areas';
+    if (isEng.value) return 'Minimum size settings for labeled areas';
 
-    return text;
+    return 'Настройки минимальных размеров для маркированных областей';
   });
 
   const settingsResizes = computed(() => {
-    let text='Настройки растягивания/перемещения маркированных областей';
-    if (isEng.value) text='Settings for stretching/moving marked areas';
+    if (isEng.value) return 'Settings for stretching/moving labeled areas';
 
-    return text;
+    return 'Настройки растягивания/перемещения маркированных областей';
   });
 
   const settingsShadow = computed(() => {
-    let text='Включение/отключение тени для маркированных областей';
-    if (isEng.value) text='Enabling/disabling shadows for marked areas';
+    if (isEng.value) return 'Enabling/disabling shadows for labeled areas';
 
-    return text;
+    return 'Включение/отключение тени для маркированных областей';
   });
 
   const settingsResolutions = computed(() => {
-    let text='Настройки разрешения для блока маркировки документов';
-    if (isEng.value) text='Resolution settings for the document labeling unit';
+    if (isEng.value) return 'Resolution settings for the document labeling unit';
 
-    return text;
+    return 'Настройки разрешения для блока маркировки документов';
   });
 
   const themeText = computed(() => {
-    let text='Выбор темы';
-    if (isEng.value) text='Choosing a theme';
+    if (isEng.value) return 'Choosing a theme';
 
-    return text;
+    return 'Выбор темы';
   });
 
   const dashArrayText = computed(() => {
-    let text='Настройки прерывистости линий для маркированных областей';
-    if (isEng.value) text='Line discontinuity settings for labeled areas';
+    if (isEng.value) return 'Line discontinuity settings for labeled areas';
 
-    return text;
+    return 'Настройки прерывистости линий для маркированных областей';
   });
 
   const titleText = computed(() => {
-    let text='Настройки подсказок для маркированных областей';
-    if (isEng.value) text='Hint settings for labeled areas';
+    if (isEng.value) return 'Hint settings for labeled areas';
 
-    return text;
+    return 'Настройки подсказок для маркированных областей';
   });
 
   return {
@@ -73,7 +70,8 @@ const useSettingsInt = (isEng) => {
     settingsResolutions,
     themeText,
     titleText,
-    dashArrayText
+    dashArrayText,
+    settingsFormat
   }
 }
 

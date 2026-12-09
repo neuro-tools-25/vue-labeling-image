@@ -72,6 +72,17 @@
       </template>
 
       <open-header
+        :is-active="isFormat"
+        @click="isFormat = !isFormat"
+      >
+        {{ settingsFormat }}
+      </open-header>
+
+      <template v-if="isFormat">
+        ddd
+      </template>
+      
+      <open-header
         :is-active="isMarking"
         @click="isMarking = !isMarking"
       >
@@ -397,6 +408,7 @@
   const isTheme = ref(false);
   const isTitleBlock = ref(false);
   const isStrokeDasharray = ref(false);
+  const isFormat = ref(false);
 
   const file = defineModel('file');
   const isMarkup = defineModel('is-markup');
@@ -436,7 +448,8 @@
     settingsResolutions,
     themeText,
     titleText,
-    dashArrayText
+    dashArrayText,
+    settingsFormat
   } = useSettingsInt(isEng);
 </script>
 

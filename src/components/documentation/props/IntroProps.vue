@@ -6,7 +6,7 @@
       </h2>
 
       <p>
-        Прежде чем я буду описывать входные параметры, я бы посоветовал вам открыть <ui-link
+        Прежде чем описать входные параметры, я бы посоветовал вам открыть <ui-link
           type="site"
           href="settings"
           title="Страница настроек"
@@ -21,7 +21,7 @@
       </h2>
 
       <p>
-        Before I describe the input parameters, I would advise you to open <ui-link
+        Before describing the input parameters, I would advise you to open <ui-link
           type="site"
           href="settings"
           title="Settings page"
