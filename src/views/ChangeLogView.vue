@@ -10,6 +10,10 @@
           </p>
 
           <p>
+            В версии "0.7.0" я добавил в маркированную область параметр "bBox", это сокращение от "Bounding Box", по русски это можно назвать "ограничивающая рамка". В данном параметре будут лежать координаты маркированной области в нужном формате для разных нейронок. Содержимое этого поля будет зависеть от входного параметра "format" моего компонента. Во входной параметр "format" можно передать как строковые значения, так и функцию, которая будет строить координаты маркированных областей. По умолчанию, мой компонент строит координаты в формате "COCO", но возможно построить координаты в формате "YOLO" и "Pascal VOC". В большинстве случаев, функции для построения маркированных областей нужны для отображения координат в пикселях относительно реальных размеров картинки.
+          </p>
+
+          <p>
             В версии "0.6.0", я добавил возможность стилизовать отдельные маркированные области. Отдельные маркированные области можно стилизовать как через CSS-классы, так и через атрибут "style". Скорее всего вы получите массив объектов, одно из свойств которого будет говорить распозана или нет конкретная маркированная область. Для стилизации через CSS-классы нужно будет преобразовать данное свойство в своство "muClass" с нужным вам CSS классом, или классами. Для стилизации через атрибут "style" нужно будет преобразовать данное свойство в своство "muStyle". В данное свойство нужно добавить CSS-переменные отвечающие за стилизацию маркированных областей. Посмотреть какие CSS-переменные за что отвечают можно <ui-link
               type="site"
               href="settings"
@@ -42,6 +46,10 @@
         <ui-full-page>
           <p>
   I         In this log, I will record changes starting from version "0.2.0" and higher.
+          </p>
+
+          <p>
+            In version "0.7.0", I added the "bBox" parameter to the labeled area. This parameter will contain the coordinates of the labeled area in the required format for different neural networks. The content of this field will depend on the input parameter "format" of my component. You can pass either string values or a function to the input parameter "format" that will generate the coordinates of the labeled areas. By default, my component generates coordinates in the "COCO" format, but it is possible to generate coordinates in the "YOLO" and "Pascal VOC" formats. In most cases, functions for constructing labeled areas are needed to display coordinates in pixels relative to the actual dimensions of the image.
           </p>
 
           <p>

@@ -18,7 +18,7 @@
         </p>
 
         <p>
-          Самыми распространёнными координатами для нейронок являются: "COCO", "Pascal VOC" и "YOLO". В моём компоненте значения представлены в относительных величинах (значения от 0 до 1). Как я читал, в "COCO" и "Pascal VOC" значения координат представлены в пикселях относительно размера картикни. Меня же просили сделать в относительных величинах. Я передавал на "backend" значения координат и размеры картинки, видимо там это пересчитывалось. Если вам нужно отобразить координаты в данных форматах, или вы хотите про них почитать, нажмите на ссылку ниже.
+          Самыми распространёнными координатами для нейронок являются: "COCO", "Pascal VOC" и "YOLO". В моём компоненте значения представлены в относительных величинах (значения от 0 до 1). Как я читал, в "COCO" и "Pascal VOC" значения координат представлены в пикселях относительно размера картикни. Меня же просили сделать в относительных величинах. Я передавал на "backend" значения координат и размеры картинки, видимо там это пересчитывалось. Если вам нужно отобразить координаты в данных форматах, или вы хотите про них почитать, нажмите на ссылку ниже. Если вам нужно сделать координаты в пикселях, то смотрите ниже, про функции строящие координаты маркированных областей.
         </p>
 
         <slide-text>
@@ -40,7 +40,7 @@
             </p>
 
             <p>
-              <strong>YOLO</strong> - это формат разметки изображений предназначенный для обнаружения объектов на изображениях и видео в реальном времени (анализ изображения осуществляется за один проход). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [X_center, Y_cente, width, height]. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "cxcywh", "yolo". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
+              <strong>YOLO</strong> - это формат разметки изображений предназначенный для обнаружения объектов на изображениях и видео в реальном времени (анализ изображения осуществляется за один проход). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [X_center, Y_center, width, height]. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "cxcywh", "yolo". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
             </p>
           </template>
         </slide-text>
@@ -64,7 +64,7 @@
 
           <template #default>
             <p>
-              <strong>Bounding box состоит из 4 точек (XY), построение идёт против часовой стрелке от верхней левой точки к правой верхней точки</strong>. При выборе данного значения селекта, "bBox" будет представлять из себя массив, в котором будет лежать 4 объекта с параметрами "x", "y". Координаты будут представлены в относительных величинах (значения от 0 до 1). У меня была задача вернуть координаты в таком формате. Что это за нейронка я не знаю, но задача вполне реальная.
+              <strong>Bounding box состоит из 4 точек (XY), построение идёт против часовой стрелки от верхней левой точки, к правой верхней точки</strong>. При выборе данного значения селекта, "bBox" будет представлять из себя массив, в котором будет лежать 4 объекта с параметрами "x", "y". Координаты будут представлены в относительных величинах (значения от 0 до 1). У меня была задача вернуть координаты в таком формате. Что это за нейронка я не знаю, но задача вполне реальная.
             </p>
 
             <p>
@@ -100,7 +100,7 @@
             <p>
               <strong>
                 Bounding box содержит размеры блока в котором лежит картинка (width, height) и координаты в формате Pascal VOC (координаты представлены в пикселях, расчёт идёт от блока в котором лежит картинка).
-              </strong> В этом примере я сделал "bBox" объектом, в котором лежит параметр "coordinates", он представляет из себя массив в формате "Pascal VOC", значения представлены в пикселях относительно размера блока в котором лежит картинка. Так-же в нём лежат параметры "width" и "height" в которых лежат размеры масштабированной картинки. Реальные размеры "паспорта Бендера", это 750 на 422px. Если картинка лежит в блоке шириной 610px, то она будет масштабирована до 610 на 343px. В вашем случае размеры будут зависеть от ширины блока в котором будет лежать картинка и они будет зависеть от разрешения вашего монитора. Это условный пример, я должен предоставить такую возможность, скорее всего вам это не понадобится.
+              </strong> В этом примере я сделал "bBox" объектом, в котором лежит параметр "coordinates", он представляет из себя массив в формате "Pascal VOC", значения представлены в пикселях относительно размера блока в котором лежит картинка. Так-же в нём лежат параметры "width" и "height" в которых лежат размеры масштабированной картинки. Реальные размеры "паспорта Бендера", это 750 на 422px. Если картинка лежит в блоке шириной 610px, то она будет масштабирована до 610 на 343px. В вашем случае размеры будут зависеть от ширины блока в котором будет лежать картинка и они будут зависеть от разрешения вашего монитора. Это условный пример, я должен предоставить такую возможность, скорее всего вам это не понадобится.
             </p>
           </template>
         </slide-text>
@@ -116,7 +116,7 @@
         </p>
 
         <p>
-          The most common coordinates for neural networks are: "COCO", "Pascal VOC", and "YOLO". In my component, the values are represented in relative terms (values from 0 to 1). As I read, in "COCO" and "Pascal VOC", the coordinate values are represented in pixels relative to the size of the image. I was asked to do it in relative terms. I passed the coordinate values and the image dimensions to the "backend", apparently, it was recalculated there. If you need to display coordinates in these formats, or if you want to learn more about them, click the link below.
+          The most common coordinates for neural networks are: "COCO", "Pascal VOC", and "YOLO". In my component, the values are represented in relative terms (values from 0 to 1). As I read, in "COCO" and "Pascal VOC", the coordinate values are represented in pixels relative to the size of the image. I was asked to do it in relative terms. I passed the coordinate values and the image dimensions to the "backend", apparently, it was recalculated there. If you need to display coordinates in these formats, or if you want to learn more about them, click the link below. If you need to calculate coordinates in pixels, see below for functions that generate coordinates for labeled areas.
         </p>
 
         <slide-text>
@@ -138,7 +138,7 @@
             </p>
 
             <p>
-              <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_cente, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
+              <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_center, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
             </p>
           </template>
         </slide-text>
@@ -192,13 +192,13 @@
             <p>
               <strong>
                 The bounding box contains the actual dimensions of the image (width, height) and coordinates in Pascal VOC format (the coordinates are represented in pixels, and the calculation is based on the actual size of the image).
-              </strong> In this example, I made "bBox" an object containing the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the actual size of the image. It also contains the "width" and "height" parameters, which represent the actual dimensions of the image. The dimensions of the “Bender passport” are 750 by 422px. This is a условный example, the purpose is to show that if necessary, this can be done.
+              </strong> In this example, I made "bBox" an object containing the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the actual size of the image. It also contains the "width" and "height" parameters, which represent the actual dimensions of the image. The dimensions of the “Bender passport” are 750 by 422px. This is a conditional example, the purpose is to show that if necessary, this can be done.
             </p>
 
             <p>
               <strong>
                 The bounding box contains the dimensions of the block in which the image is located (width, height) and the coordinates in Pascal VOC format (the coordinates are represented in pixels, the calculation is based on the block in which the image is located).
-              </strong> In this example, I created a “bBox” object that contains the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the size of the block in which the image is located. It also contains the "width" and "height" parameters, which hold the dimensions of the scaled image. The actual dimensions of the "Bender passport" are 750 by 422px. If the image is placed in a block with a width of 610px, it will be scaled to 610 by 343px. In your case, the dimensions will depend on the width of the block in which the image will be placed, and they will also depend on the resolution of your monitor. This is just a условный example, I need to provide this option, but you probably won’t need it.
+              </strong> In this example, I created a "bBox" object that contains the "coordinates" parameter, it is an array in "Pascal VOC" format, with values represented in pixels relative to the size of the block in which the image is located. It also contains the "width" and "height" parameters, which hold the dimensions of the scaled image. The actual dimensions of the "Bender passport" are 750 by 422px. If the image is placed in a block with a width of 610px, it will be scaled to 610 by 343px. In your case, the dimensions will depend on the width of the block in which the image will be placed, and they will also depend on the resolution of your monitor. This is just a conditional example, I need to provide this option, but you probably won’t need it.
             </p>
           </template>
         </slide-text>
@@ -256,8 +256,8 @@
   import { ref, computed } from 'vue';
   import useFormat from './useFormat.js';
 
-  //import LabelingImage from 'lib/index.es.js';
-  import LabelingImage from '@/components/labeling-image/index.js';
+  import LabelingImage from 'lib/index.es.js';
+  //import LabelingImage from '@/components/labeling-image/index.js';
 
   import CardItem from '@/components/CardItem.vue';
   import FormArea from '@/components/FormArea.vue';
@@ -283,27 +283,27 @@
   });
 
   const showPopularCoord = computed(() => {
-    if (props.isEng) return "Provide information about the most common image tagging formats.";
+    if (props.isEng) return "Provide the section about the most common image tagging formats.";
 
-    return "Показать информацию про наиболее распространённые форматы маркирования изображений.";
+    return "Показать раздел про наиболее распространённые форматы маркирования изображений.";
   });
 
   const hidePopularCoord = computed(() => {
-    if (props.isEng) return "Hide information about the most common image tagging formats.";
+    if (props.isEng) return "Hide the section about the most common image tagging formats.";
 
-    return "Скрыть информацию про наиболее распространённые форматы маркирования изображений.";
+    return "Скрыть раздел про наиболее распространённые форматы маркирования изображений.";
   });
 
   const showFuncConst = computed(() => {
-    if (props.isEng) return "Show information about the functions for constructing bounding boxes";
+    if (props.isEng) return "Show the section about the functions for constructing bounding boxes.";
 
-    return "Показать информацию о функциях для построения ограничивающих рамок (Bounding Box).";
+    return "Показать раздел о функциях для построения ограничивающих рамок (Bounding Box).";
   });
 
   const hideFuncConst = computed(() => {
-    if (props.isEng) return "Hide information about the functions for constructing bounding boxes.";
+    if (props.isEng) return "Hide the section about the functions for constructing bounding boxes.";
 
-    return "Скрыть информацию о функциях для построения ограничивающих рамок (Bounding Box).";
+    return "Скрыть раздел о функциях для построения ограничивающих рамок (Bounding Box).";
   });
 
   const activeId = ref(1794915080222);

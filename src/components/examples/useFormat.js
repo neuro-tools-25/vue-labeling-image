@@ -18,7 +18,7 @@ const useFormat = (isEng) => {
   const circularTitle = computed(() => {
     if (isEng.value) return "The bounding box consists of 4 points (XY), it is constructed counterclockwise from the top-left point to the top-right point";
 
-    return "Bounding box состоит из 4 точек (XY), построение идёт против часовой стрелке от верхней левой точки к правой верхней точки";
+    return "Bounding box состоит из 4 точек (XY), построение идёт против часовой стрелки от верхней левой точки к правой верхней точки";
   });
 
   const pointsInArrayTitle = computed(() => {
