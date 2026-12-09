@@ -25,6 +25,7 @@
           :draggingStrokeDasharray="draggingStrokeDasharray"
           :activeStrokeDasharray="activeStrokeDasharray"
           :strokeDasharray="strokeDasharray"
+          :format="format"
           @is-load-image="changeIsLoadImage"
         />
 
@@ -112,6 +113,8 @@
                   :height="item.height"
                   :name="item.name"
                   :is-eng="isEng"
+                  :bBox="item.bBox"
+                  is-b-box
                   @click="changeActiveId(item.id)"
                   @delete-area="deleteArea(item.id)"
                 />

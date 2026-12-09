@@ -77,7 +77,7 @@ const useSettingsPage = () => {
   const draggingStrokeDasharray = ref();
   const activeStrokeDasharray = ref();
   const strokeDasharray = ref();
-  const format = ref('COCO');
+  const format = ref('coco');
   const formatOptions = ref([
     ...formatOpt
   ]);

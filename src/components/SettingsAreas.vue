@@ -43,8 +43,6 @@
         </ui-checkbox>
       </ui-row>
 
-      {{ format }}
-      {{ formatOptions }}
       <open-header
         :is-active="isTheme"
         @click="isTheme = !isTheme"
@@ -79,7 +77,22 @@
       </open-header>
 
       <template v-if="isFormat">
-        ddd
+        <ui-row>
+          <ui-label>
+            <template v-if="props.isRus">
+              <b>format</b> — определяет в каком виде будут отображаться координаты маркированных областей в параметре "bBox". Возможно задать как строковые значения, так и функцию которая будет строить координаты маркированных областей. По умолчанию задано 
+            </template>
+
+            <template v-if="props.isEng">
+              <b>format</b> — 
+            </template>
+          </ui-label>
+
+          <ui-select
+            v-model="format"
+            :options="formatOptions"
+          />
+        </ui-row>
       </template>
       
       <open-header
