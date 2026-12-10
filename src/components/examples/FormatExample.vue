@@ -104,6 +104,10 @@
             </p>
           </template>
         </slide-text>
+
+        <p>
+          Для этого примера мне вполне хватит трёх маркированных областей, я не разрешу создавать новые, трёх вполне хватит. Но я разрешу их изменять. Попробуйте поменять значение селекта ниже, попробуйте поизменять маркированные области, порастягивайте их, попереносите. Посмотрите как меняются координаты маркированных областей.
+        </p>
       </template>
 
       <template v-if="props.isEng">
@@ -202,6 +206,10 @@
             </p>
           </template>
         </slide-text>
+
+        <p>
+          For this example, three labeled areas will be quite sufficient. I won't allow creating new ones — three will be enough. But I will allow them to be modified. Try changing the value of the selector below, try modifying the labeled areas, stretch them, move them around. See how the coordinates of the labeled areas change.
+        </p>
       </template>
     </template>
 

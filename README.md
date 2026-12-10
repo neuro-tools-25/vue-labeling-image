@@ -177,7 +177,7 @@ I had such a case, I sent a picture with labeled areas to the server, but on the
 
 ## Input parameters
 
-Before I describe the input parameters, I would advise you to open [the settings page](https://neuro-tools-25.github.io/vue-labeling-image/settings "Settings page"). Choose a picture. Try to mark up several areas in the picture, and then play with the parameters. I tried to make my component as customizable as possible. Try changing the subject. Change the minimum dimensions for the labeled areas. Change the resolution for the image labeling block. Change the parameters for stretching and moving the marked areas. See what changes in this case. I am more of a practitioner, and I believe that this way the information will be better absorbed, it will be more visual.
+Before describing the input parameters, I would advise you to open [the settings page](https://neuro-tools-25.github.io/vue-labeling-image/settings "Settings page"). Choose a picture. Try to mark up several areas in the picture, and then play with the parameters. I tried to make my component as customizable as possible. Try changing the subject. Change the minimum dimensions for the labeled areas. Change the resolution for the image labeling block. Change the parameters for stretching and moving the marked areas. See what changes in this case. I am more of a practitioner, and I believe that this way the information will be better absorbed, it will be more visual.
 
 ### Labeling an image, working with labeled areas
 

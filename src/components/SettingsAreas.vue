@@ -80,11 +80,31 @@
         <ui-row>
           <ui-label>
             <template v-if="props.isRus">
-              <b>format</b> — определяет в каком виде будут отображаться координаты маркированных областей в параметре "bBox". Возможно задать как строковые значения, так и функцию которая будет строить координаты маркированных областей. По умолчанию задано 
+              <b>format</b> — определяет в каком виде будут отображаться координаты маркированных областей в параметре "bBox". Возможно задать как строковые значения, так и функцию которая будет строить координаты маркированных областей. По умолчанию задан формат разметки изображения "COCO", помимо него можно задать "Pascal VOC" и "YOLO". Если вы хотите узнать, как задать свою функция для построения маркированных областей, то посмотрите или <ui-link
+                type="site"
+                href="examples"
+                title="Примеры"
+                :query="props.query"
+              >примеры</ui-link>, или почитайте об этом в <ui-link
+                type="site"
+                href="/"
+                title="Документация"
+                :query="props.query"
+              >документации</ui-link>.
             </template>
 
             <template v-if="props.isEng">
-              <b>format</b> — 
+              <b>format</b> — determines in what form the coordinates of the labeled areas will be displayed in the "bBox" parameter. You can specify either string values or a function that will generate the coordinates of the labeled areas. By default, the image markup format is set to "COCO", in addition, you can specify "Pascal VOC" and "YOLO". If you want to learn how to specify your own function for generating the labeled areas, see or <ui-link
+                type="site"
+                href="examples"
+                title="Examples"
+                :query="props.query"
+              >examples</ui-link>, or read about it in the <ui-link
+                type="site"
+                href="/"
+                title="Documentation"
+                :query="props.query"
+              >documentation</ui-link>.
             </template>
           </ui-label>
 
@@ -409,7 +429,7 @@
 
   import OpenHeader from '@/UI/OpenHeader.vue';
 
-  const props = defineProps(['isRus', 'isEng']);
+  const props = defineProps(['isRus', 'isEng', 'query']);
 
   const isMain = ref(true);
 

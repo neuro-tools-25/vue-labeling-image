@@ -24,6 +24,14 @@
     margin: 0 0 10px;
     line-height: 140%;
 
+    a {
+      text-decoration: underline;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+
     &_no-mar {
       margin-bottom: 0;
     }

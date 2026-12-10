@@ -147,6 +147,7 @@
           v-model:format="format"
           :is-rus="isRus"
           :is-eng="isEng"
+          :query="query"
         />
 
         <styles-areas
@@ -208,7 +209,11 @@
   const isOpenArea = ref(false);
   const changeOpenArea = () => isOpenArea.value = !isOpenArea.value;
 
-  const { isRus, isEng } = inject('lang');
+  const {
+    isRus,
+    isEng,
+    query
+  } = inject('lang');
 
   const {
     file,
