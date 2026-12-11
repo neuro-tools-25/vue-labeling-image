@@ -20,6 +20,10 @@
           :is-eng="false"
           :query="query"
         />
+        <format-markup
+          :is-eng="false"
+          :query="query"
+        />
         <resolution-props
           :is-eng="false"
           :query="query"
@@ -138,6 +142,10 @@
           :query="query"
         />
         <marking-props
+          :is-eng="true"
+          :query="query"
+        />
+        <format-markup
           :is-eng="true"
           :query="query"
         />
@@ -264,6 +272,7 @@
   import HintProps from '@/components/documentation/props/HintProps.vue';
   import GridProps from '@/components/documentation/props/GridProps.vue';
   import DasharrayProps from '@/components/documentation/props/DasharrayProps.vue';
+  import FormatMarkup from '@/components/documentation/FormatMarkup.vue';
 
   // Стилизация компонента
   import IntroStyle from '@/components/documentation/stylization/IntroStyle.vue';
