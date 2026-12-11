@@ -11,17 +11,19 @@
         Для того, чтобы отображать координаты маркированных областей в нужном формате, я ввёл в моём компоненте входной параметр "format". В него можно передавать как строковые значения, так и функцию, которая будет строить координаты маркированных областей так, как вам нужно. Начать наверное стоит с того, что ниже я опишу наиболее популярные форматы разметки изображений и расскажу, что нужно написать во входном параметре "format" для того, чтобы в параметре "bBox" отображались координаты в удобном для нейронок виде. Для всех форматов изображений я использую относительные значения. Это значения от 0 до 1. Левый верхний угол будет иметь координаты 0 0, правый нижний угол будет иметь координаты 1 1.
       </p>
 
-      <p>
-        <strong>COCO</strong> - универсальный формат разметки изображений, который используется в задачах компьютерного зрения для обнаружения объектов, сегментации, классификации и других операций с изображениями. Координаты рамок обычно хранятся в виде [x, y, width, height]. Для моего компонента это формат по умолчанию, вы можете ничего не писать во входном параметре "format", написать любое значение, которое не относится к другим форматам разметки изображений, применится именно он. По умолчанию что-то нужно выводить, а этот формат наиболее близок к тому, как строятся маркированные области в HTML. X и y — это координаты верхнего левого угла рамки относительно всего изображения. Width и height — это ширина и высота рамки. Если у вас вдруг возникнет задача переключаться между разными форматами разметки изображений, то я бы посоветовал написать "COCO" или "XYWH". Возможно написать эти значения в нижнем регистре, это ничего не сломает.
-      </p>
-
-      <p>
-        <strong>Pascal VOC</strong> - это классический формат разметки для задач компьютерного зрения (в основном детекции объектов). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin - координаты верхней левой точки. Xmax, Ymax - координаты правой нижней точки. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "xyxy", "pascalvoc", "pascal voc". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
-      </p>
-
-      <p>
-        <strong>YOLO</strong> - это формат разметки изображений предназначенный для обнаружения объектов на изображениях и видео в реальном времени (анализ изображения осуществляется за один проход). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [X_center, Y_center, width, height]. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "cxcywh", "yolo". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
-      </p>
+      <ul>
+        <li>
+          <strong>COCO</strong> - универсальный формат разметки изображений, который используется в задачах компьютерного зрения для обнаружения объектов, сегментации, классификации и других операций с изображениями. Координаты рамок обычно хранятся в виде [x, y, width, height]. Для моего компонента это формат по умолчанию, вы можете ничего не писать во входном параметре "format", написать любое значение, которое не относится к другим форматам разметки изображений, применится именно он. По умолчанию что-то нужно выводить, а этот формат наиболее близок к тому, как строятся маркированные области в HTML. X и y — это координаты верхнего левого угла рамки относительно всего изображения. Width и height — это ширина и высота рамки. Если у вас вдруг возникнет задача переключаться между разными форматами разметки изображений, то я бы посоветовал написать "COCO" или "XYWH". Возможно написать эти значения в нижнем регистре, это ничего не сломает.
+        </li>
+  
+        <li>
+          <strong>Pascal VOC</strong> - это классический формат разметки для задач компьютерного зрения (в основном детекции объектов). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin - координаты верхней левой точки. Xmax, Ymax - координаты правой нижней точки. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "xyxy", "pascalvoc", "pascal voc". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
+        </li>
+  
+        <li>
+          <strong>YOLO</strong> - это формат разметки изображений предназначенный для обнаружения объектов на изображениях и видео в реальном времени (анализ изображения осуществляется за один проход). Координаты ограничивающих рамок (bounding boxes) задаются в следующем виде - [X_center, Y_center, width, height]. Для того, чтобы применить данный формат разметки, можно написать во входном параметре "format" одно из следующих значений - "cxcywh", "yolo". Данные значения можно записывать как в большом, так и в нижнем регистре, мой компонент поймёт, что вы хотите. 
+        </li>
+      </ul>
 
       <p>
         Изменение входного параметра "format" приведёт к тому, что произойдёт пересчёт маркированных областей. Параметр "bBox" для каждой маркированной области будет пересчитан по новой.
@@ -63,17 +65,19 @@
         In order to display the coordinates of the labeled areas in the required format, I introduced an input parameter "format" in my component. You can pass both string values and a function that will construct the coordinates of the labeled areas in the way you need. Perhaps it’s worth starting with the fact that below I will describe the most popular image annotation formats and explain what needs to be written in the input parameter "format" so that the coordinates are displayed in a form convenient for neural networks in the "bBox" parameter. For all image formats, I use relative values. These are values from 0 to 1. The top-left corner will have coordinates 0 0, and the bottom-right corner will have coordinates 1 1.
       </p>
 
-      <p>
-        <strong>COCO</strong> is a universal image annotation format that is used in computer vision tasks for object detection, segmentation, classification, and other image operations. The box coordinates are usually stored in the form [x, y, width, height]. For my component, this is the default format, you can write nothing in the input parameter "format", or write any value that does not correspond to other image annotation formats — this one will be used. By default, something needs to be output, and this format is the closest to how labeled areas are constructed in HTML. X and y are the coordinates of the top-left corner of the frame relative to the entire image. Width and height are the width and height of the frame. If you ever need to switch between different image annotation formats, I would recommend using "COCO" or "XYWH". You can write these values in lowercase, it won't break anything.
-      </p>
-
-      <p>
-        <strong>Pascal VOC</strong> is a classic markup format for computer vision tasks (mainly object detection). The coordinates of the bounding boxes are given as [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin are the coordinates of the upper-left point. Xmax, Ymax - coordinates of the lower right point. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "xyxy", "pascalvoc", "pascal voc". These values can be written in either uppercase or lowercase, my component will understand what you want.
-      </p>
-
-      <p>
-        <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_center, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
-      </p>
+      <ul>
+        <li>
+          <strong>COCO</strong> is a universal image annotation format that is used in computer vision tasks for object detection, segmentation, classification, and other image operations. The box coordinates are usually stored in the form [x, y, width, height]. For my component, this is the default format, you can write nothing in the input parameter "format", or write any value that does not correspond to other image annotation formats — this one will be used. By default, something needs to be output, and this format is the closest to how labeled areas are constructed in HTML. X and y are the coordinates of the top-left corner of the frame relative to the entire image. Width and height are the width and height of the frame. If you ever need to switch between different image annotation formats, I would recommend using "COCO" or "XYWH". You can write these values in lowercase, it won't break anything.
+        </li>
+  
+        <li>
+          <strong>Pascal VOC</strong> is a classic markup format for computer vision tasks (mainly object detection). The coordinates of the bounding boxes are given as [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin are the coordinates of the upper-left point. Xmax, Ymax - coordinates of the lower right point. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "xyxy", "pascalvoc", "pascal voc". These values can be written in either uppercase or lowercase, my component will understand what you want.
+        </li>
+  
+        <li>
+          <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_center, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
+        </li>
+      </ul>
 
       <p>
         Changing the input parameter "format" will result in the labeled areas being recalculated. The "bBox" parameter for each labeled area will be recalculated anew.
