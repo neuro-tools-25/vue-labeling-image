@@ -68,11 +68,11 @@
       </p>
 
       <p>
-        <strong>Pascal VOC</strong> is a classic markup format for computer vision tasks (mainly object detection). The coordinates of the bounding boxes are given as [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin are the coordinates of the upper-left point. Xmax, Ymax - coordinates of the lower right point. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "xyxy", "pascalvoc", "pascal voc". These values can be written in either uppercase or lowercase; my component will understand what you want.
+        <strong>Pascal VOC</strong> is a classic markup format for computer vision tasks (mainly object detection). The coordinates of the bounding boxes are given as [Xmin, Ymin, Xmax, Ymax]. Xmin, Ymin are the coordinates of the upper-left point. Xmax, Ymax - coordinates of the lower right point. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "xyxy", "pascalvoc", "pascal voc". These values can be written in either uppercase or lowercase, my component will understand what you want.
       </p>
 
       <p>
-        <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_center, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase; my component will understand what you want.
+        <strong>YOLO</strong> is an image markup format designed to detect objects in images and videos in real time (image analysis is performed in one pass). The coordinates of the bounding boxes are set as [X_center, Y_center, width, height]. In order to apply this markup format, you can write one of the following values in the input parameter "format" - "cxcywh", "yolo". These values can be written in either uppercase or lowercase, my component will understand what you want.
       </p>
 
       <p>
