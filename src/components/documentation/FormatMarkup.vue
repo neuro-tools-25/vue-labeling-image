@@ -52,6 +52,8 @@
       <p>
         Все эти параметры нужны для того, чтобы отобразить координаты маркированных областей в пикселях. В большинстве случаев, вам будет нужно рассчитать координаты относительно реальных размеров картинки, но правильно будет дать возможность построить координаты относительно блока в котором лежит картинка.
       </p>
+
+      <format-code />
     </template>
 
     <template v-if="props.isEng">
@@ -106,11 +108,15 @@
       <p>
         All these parameters are needed to display the coordinates of the labeled areas in pixels. In most cases, you will need to calculate the coordinates relative to the actual dimensions of the image, but it would be correct to provide the option to build the coordinates relative to the block in which the image is located.
       </p>
+
+      <format-code is-eng />
     </template>
   </div>
 </template>
 
 <script setup>
+  import FormatCode from '@/components/code/FormatCode.vue';
+
   const props = defineProps(['isEng', 'query']);
 </script>
 
