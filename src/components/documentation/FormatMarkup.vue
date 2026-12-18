@@ -4,7 +4,7 @@
       <h3>Настройка формата для разметки изображений</h3>
 
       <p>
-        Выше я писал, что для нормального отображения маркированной области она должна иметь следующие обязательные параметры: "x", "y", "width", "height". Данные параметры отображаются в процентах, значения от 0 до 100. В нейронках же как правило значения отображаются в относительных величинах, и значения там от 0 до 1. Всего есть три популярных формата разметки изображений, но вообще форматов разметки для изображений гораздо больше, и все их описать не получится. Проблема осложняется ещё и тем, что "backend" может потребовать данные в своём формате, и, что он потребует предугадать невозможно. К чему я пришёл? Смотрите, в HTML для построения маркированной области нужны координаты начальной точки (X, Y в процентах или пикселях) и ширина c высотой (тоже в процентах, или пикселях). Вот эти значения будут строиться как в HTML. А начиная с версии "0.7.0" я добавил в маркированную область параметр "bBox", в нём, я буду отображать координаты маркированных областей в виде удобном для нейросетей. Может возникнуть такая ситуация, при которой пользователь (кто размечает картинку), захочет увидеть как отображаются маркированные области в формате удобном для нейронок, к примеру он сотрудник <nii-def />, или ML-инженер. В таком случае имеет смысл отобразить "bBox". Данный параметр не является обязательным и будет автоматически расчитан, при маркировании изображения.
+        Выше я писал, что для нормального отображения маркированной области она должна иметь следующие обязательные параметры: "x", "y", "width", "height". Данные параметры отображаются в процентах (значения от 0 до 100). В нейронках же как правило значения отображаются в относительных величинах, и значения там от 0 до 1. Всего есть три популярных формата разметки изображений, но вообще форматов разметки для изображений гораздо больше, и все их описать не получится. Проблема осложняется ещё и тем, что "backend" может потребовать данные в своём формате, и, что он потребует предугадать невозможно. К чему я пришёл? Смотрите, в HTML для построения маркированной области нужны координаты начальной точки (X, Y в процентах или пикселях) и ширина c высотой (тоже в процентах, или пикселях). Вот эти значения будут строиться как в HTML. А начиная с версии "0.7.0" я добавил в маркированную область параметр "bBox", в нём, я буду отображать координаты маркированных областей в виде удобном для нейросетей. Может возникнуть такая ситуация, при которой пользователь (кто размечает картинку), захочет увидеть как отображаются маркированные области в формате удобном для нейронок, к примеру он сотрудник <nii-def />, или ML-инженер. В таком случае имеет смысл отобразить "bBox". Данный параметр не является обязательным и будет автоматически расчитан, при маркировании изображения.
       </p>
 
       <p>
@@ -38,7 +38,7 @@
       </p>
 
       <p>
-        Во втором объекте лежат всевозможные размеры, он представлен следующими параметрами: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas".
+        Во втором объекте лежат всевозможные размеры, он представлен следующими параметрами: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas". Все эти параметры являются реактивными, обратиться к их значениям можно следующим способом: "realWidthImage.value", "realHeightImage.value", "widthCanvas.value", "heightCanvas.value"
       </p>
 
       <p>
@@ -53,14 +53,26 @@
         Все эти параметры нужны для того, чтобы отобразить координаты маркированных областей в пикселях. В большинстве случаев, вам будет нужно рассчитать координаты относительно реальных размеров картинки, но правильно будет дать возможность построить координаты относительно блока в котором лежит картинка.
       </p>
 
+      <p>
+        Ниже я приведу не большой пример. Функция "format" будет осуществлять расчет координат маркировния изображений в формате "COCO", расчёт будет осуществляться относительно реальных размеров картинки. Она будет возвращать объект, в котором будут находиться следующие параметры: "coordinates", "width", "height", "widthCanvas", "heightCanvas".
+      </p>
+
       <format-code />
+
+      <p>
+        В параметре "coordinates" будут находиться координаты маркированных областей в формате "COCO", они будут представлены в пикселях относительно реальных размеров картинки.
+      </p>
+
+      <p>
+        В параметрах "width" и "height" будут находиться реальные размеры картинки в пикселях. Их имеет смысл отправить на сервер. "WidthCanvas" и "heightCanvas" это размеры масштабированной картинки. Если вы загрузите картинку шириной 4000px, а мой компонент будет лежать в блоке шириной в 600px, то она будет масштабирована до 600px. Скорее всего вы будете осуществлять расчёт координат маркированных областей относительно реальных размеров картики, но правильно будет предоставить возможность осуществлять расчёт координат относительно масштабированной картинки. Возможно вам это пригодится.
+      </p>
     </template>
 
     <template v-if="props.isEng">
       <h3>Setting up the format for image labeling</h3>
 
       <p>
-        Above, I wrote that for the labeled area to be displayed properly, it must have the following mandatory parameters: "x", "y", "width", "height". These parameters are displayed as percentages, with values ranging from 0 to 100. In neural networks, however, the values are usually displayed in relative terms, and the values range from 0 to 1. There are three popular image annotation formats in total, but in general, there are many more image annotation formats, and it’s impossible to describe all of them. The problem is further complicated by the fact that the “backend” may require data in its own format, and it’s impossible to predict what it will require. What have I come to? Look, in HTML, to build a labeled area, you need the coordinates of the starting point (X, Y in percent or pixels) and the width and height (also in percent or pixels). These values will be built as in HTML. Starting with version "0.7.0", I added the "bBox" parameter to the labeled area, in it, I will display the coordinates of the labeled areas in a format convenient for neural networks. There may be a situation where the user (the one who is marking up the image) wants to see how the labeled areas are displayed in a format convenient for neural networks — for example, if they are an employee of <nii-def lang="eng" /> or an ML engineer. In this case, it makes sense to display "bBox". This parameter is not mandatory and will be automatically calculated when marking up the image.
+        Above, I wrote that for the labeled area to be displayed properly, it must have the following mandatory parameters: "x", "y", "width", "height". These parameters are displayed as percentages (values ranging from 0 to 100). In neural networks, however, the values are usually displayed in relative terms, and the values range from 0 to 1. There are three popular image annotation formats in total, but in general, there are many more image annotation formats, and it’s impossible to describe all of them. The problem is further complicated by the fact that the “backend” may require data in its own format, and it’s impossible to predict what it will require. What have I come to? Look, in HTML, to build a labeled area, you need the coordinates of the starting point (X, Y in percent or pixels) and the width and height (also in percent or pixels). These values will be built as in HTML. Starting with version "0.7.0", I added the "bBox" parameter to the labeled area, in it, I will display the coordinates of the labeled areas in a format convenient for neural networks. There may be a situation where the user (the one who is marking up the image) wants to see how the labeled areas are displayed in a format convenient for neural networks — for example, if they are an employee of <nii-def lang="eng" /> or an ML engineer. In this case, it makes sense to display "bBox". This parameter is not mandatory and will be automatically calculated when marking up the image.
       </p>
 
       <p>
@@ -94,7 +106,7 @@
       </p>
 
       <p>
-        The second object contains various dimensions and is represented by the following parameters: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas".
+        The second object contains various dimensions and is represented by the following parameters: "realWidthImage", "realHeightImage", "widthCanvas", "heightCanvas". All these parameters are reactive, you can access their values as follows: "realWidthImage.value", "realHeightImage.value", "widthCanvas.value", "heightCanvas.value".
       </p>
 
       <p>
@@ -109,7 +121,19 @@
         All these parameters are needed to display the coordinates of the labeled areas in pixels. In most cases, you will need to calculate the coordinates relative to the actual dimensions of the image, but it would be correct to provide the option to build the coordinates relative to the block in which the image is located.
       </p>
 
+      <p>
+        Below, I will provide a small example. The "format" function will calculate the coordinates for labeling images in the "COCO" format relative to the actual dimensions of the image. It will return an object with the following parameters: "coordinates", "width", "height", "widthCanvas", "heightCanvas".
+      </p>
+
       <format-code is-eng />
+
+      <p>
+        The "coordinates" parameter will contain the coordinates of the labeled areas in the "COCO" format, they will be presented in pixels relative to the actual dimensions of the image.
+      </p>
+
+      <p>
+        The "width" and "height" parameters will contain the actual dimensions of the image in pixels. It makes sense to send them to the server. "WidthCanvas" and "heightCanvas" are the dimensions of the scaled image. If you upload an image with a width of 4000px, and my component is placed in a block with a width of 600px, it will be scaled down to 600px. Most likely, you will calculate the coordinates of the labeled areas relative to the actual dimensions of the image, but it would be correct to provide the option to calculate the coordinates relative to the scaled image. You might find this useful.
+      </p>
     </template>
   </div>
 </template>
